@@ -27,7 +27,7 @@ Decoder h264_rkmpp [Rockchip MPP (Media Process Platform) H264 decoder]:
     General capabilities: delay avoidprobe hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp
-    Supported pixel formats: nv12 nv16 nv15 nv20le drm_prime
+    Supported pixel formats: nv12 nv16 nv15 nv20 drm_prime
 h264_rkmpp_decoder AVOptions:
   -deint             <boolean>    .D.V....... Enable IEP (Image Enhancement Processor) for de-interlacing (default true)
   -afbc              <int>        .D.V....... Enable AFBC (Arm Frame Buffer Compression) to save bandwidth (from 0 to 2) (default off)
