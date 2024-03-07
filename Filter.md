@@ -37,6 +37,17 @@ rgascale AVOptions:
      decrease        1            ..FV.......
      increase        2            ..FV.......
    force_divisible_by <int>        ..FV....... Enforce that the output resolution is divisible by a defined integer when force_original_aspect_ratio is used (from 1 to 256) (default 2)
+   force_yuv         <int>        ..FV....... Enforce planar YUV format output (from 0 to 3) (default disable)
+     disable         0            ..FV.......
+     auto            1            ..FV....... Match in/out bit depth
+     8bit            2            ..FV....... 8-bit
+     10bit           3            ..FV....... 10-bit uncompact/8-bit
+   force_chroma      <int>        ..FV....... Enforce chroma of planar YUV format output (from 0 to 4) (default auto)
+     auto            0            ..FV....... Match in/out chroma
+     420sp           1            ..FV....... 4:2:0 semi-planar
+     420p            2            ..FV....... 4:2:0 fully-planar
+     422sp           3            ..FV....... 4:2:2 semi-planar
+     422p            4            ..FV....... 4:2:2 fully-planar
    core              <flags>      ..FV....... Set multicore RGA scheduler core [use with caution] (default 0)
      default                      ..FV.......
      rga3_core0                   ..FV.......
@@ -69,6 +80,17 @@ rgavpp AVOptions:
      reversal        4            ..FV....... Rotate by half-turn
      hflip           5            ..FV....... Flip horizontally
      vflip           6            ..FV....... Flip vertically
+   force_yuv         <int>        ..FV....... Enforce planar YUV format output (from 0 to 3) (default disable)
+     disable         0            ..FV.......
+     auto            1            ..FV....... Match in/out bit depth
+     8bit            2            ..FV....... 8-bit
+     10bit           3            ..FV....... 10-bit uncompact/8-bit
+   force_chroma      <int>        ..FV....... Enforce chroma of planar YUV format output (from 0 to 4) (default auto)
+     auto            0            ..FV....... Match in/out chroma
+     420sp           1            ..FV....... 4:2:0 semi-planar
+     420p            2            ..FV....... 4:2:0 fully-planar
+     422sp           3            ..FV....... 4:2:2 semi-planar
+     422p            4            ..FV....... 4:2:2 fully-planar
    core              <flags>      ..FV....... Set multicore RGA scheduler core [use with caution] (default 0)
      default                      ..FV.......
      rga3_core0                   ..FV.......
