@@ -20,7 +20,7 @@ Encoder h264_rkmpp [Rockchip MPP (Media Process Platform) H264 encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
+    Supported pixel formats: gray yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 h264_rkmpp_encoder AVOptions:
   -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 4) (default 4)
      VBR             0            E..V.......
@@ -32,7 +32,6 @@ h264_rkmpp_encoder AVOptions:
   -qp_min            <int>        E..V....... Set the min QP value for P and B frame (from -1 to 51) (default -1)
   -qp_max_i          <int>        E..V....... Set the max QP value for I frame (from -1 to 51) (default -1)
   -qp_min_i          <int>        E..V....... Set the min QP value for I frame (from -1 to 51) (default -1)
-  -surfaces          <int>        E..V....... Set the maximum surfaces to be used for encoding (from 1 to 16) (default 4)
   -profile           <int>        E..V....... Set the encoding profile restriction (from -1 to 100) (default high)
      baseline        66           E..V.......
      main            77           E..V.......
@@ -68,7 +67,7 @@ Encoder hevc_rkmpp [Rockchip MPP (Media Process Platform) HEVC encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
+    Supported pixel formats: gray yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 hevc_rkmpp_encoder AVOptions:
   -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 4) (default 4)
      VBR             0            E..V.......
@@ -80,9 +79,11 @@ hevc_rkmpp_encoder AVOptions:
   -qp_min            <int>        E..V....... Set the min QP value for P and B frame (from -1 to 51) (default -1)
   -qp_max_i          <int>        E..V....... Set the max QP value for I frame (from -1 to 51) (default -1)
   -qp_min_i          <int>        E..V....... Set the min QP value for I frame (from -1 to 51) (default -1)
-  -surfaces          <int>        E..V....... Set the maximum surfaces to be used for encoding (from 1 to 16) (default 4)
   -profile           <int>        E..V....... Set the encoding profile restriction (from -1 to 1) (default main)
      main            1            E..V.......
+  -tier              <int>        E..V....... Set the encoding profile tier restriction (from 0 to 1) (default high)
+     main            0            E..V.......
+     high            1            E..V.......
   -level             <int>        E..V....... Set the encoding level restriction (from -99 to 186) (default 0)
      1               30           E..V.......
      2               60           E..V.......
