@@ -5,6 +5,7 @@ The codecs, profiles, levels, bitrates, resolutions, FPS, AFBC, etc. supported b
 ```
  V..... h264_rkmpp           Rockchip MPP (Media Process Platform) H264 encoder (codec h264)
  V..... hevc_rkmpp           Rockchip MPP (Media Process Platform) HEVC encoder (codec hevc)
+ V..... mjpeg_rkmpp          Rockchip MPP (Media Process Platform) MJPEG encoder (codec mjpeg)
 ```
 
 ### Query encoders
@@ -98,6 +99,17 @@ hevc_rkmpp_encoder AVOptions:
      6               180          E..V.......
      6.1             183          E..V.......
      6.2             186          E..V.......
+
+./ffmpeg -hide_banner -h encoder=mjpeg_rkmpp
+Encoder mjpeg_rkmpp [Rockchip MPP (Media Process Platform) MJPEG encoder]:
+    General capabilities: delay hardware
+    Threading capabilities: none
+    Supported hardware devices: rkmpp rkmpp drm
+    Supported pixel formats: yuv420p nv12 yuyv422 uyvy422 rgb444be bgr444be rgb555be bgr555be rgb565be bgr565be rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr x2rgb10be x2bgr10be drm_prime
+mjpeg_rkmpp_encoder AVOptions:
+  -qp_init           <int>        E..V....... Set the initial QP/Q_Factor value (from -1 to 99) (default -1)
+  -qp_max            <int>        E..V....... Set the max QP/Q_Factor value (from -1 to 99) (default -1)
+  -qp_min            <int>        E..V....... Set the min QP/Q_Factor value (from -1 to 99) (default -1)
 ```
 
 ### Test encoders
