@@ -124,6 +124,11 @@ mjpeg_rkmpp_encoder AVOptions:
 ./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -profile:v high -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
 ```
 
+* 1080p H.264, VBR rate control (low latency, disable async encoding)
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -flags +low_delay -b:v 4M -minrate 2M -maxrate 5M -profile:v high -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
+```
+
 * 1080p H.264, VBR rate control
 ```shell
 ./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -minrate 2M -maxrate 5M -profile:v high -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
@@ -145,3 +150,16 @@ mjpeg_rkmpp_encoder AVOptions:
 ./ffmpeg -f lavfi -i testsrc2=s=7680x4320,format=nv12 -c:v hevc_rkmpp -b:v 30M -minrate 25M -maxrate 35M -profile:v main -level 6.1 -g:v 100 -vframes 2000 -y /tmp/tmp.mp4
 ```
 <img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/484d16e8-1a40-45c4-a093-84cb49b0ac7a" width="1000">
+
+---
+
+* 1080p MJPEG, CQP rate control (low latency, disable async encoding)
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=bgra -c:v mjpeg_rkmpp -flags +low_delay -qp_init 80 -vframes 1000 -y /tmp/tmp%d.jpg
+```
+
+* 1080p MJPEG, CQP rate control
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=bgra -c:v mjpeg_rkmpp -qp_init 80 -vframes 1000 -y /tmp/tmp%d.jpg
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/32d9bfa1-0c9e-401e-ab65-8c9ffadc8ab4" width="1000">
