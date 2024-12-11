@@ -9,7 +9,7 @@ The FFmpeg `./configure ...` parameters are determined by personal needs. Howeve
 --enable-gpl --enable-version3 --enable-libdrm --enable-rkmpp --enable-rkrga
 ```
 
-### Important
+### Attention
 
 Make sure you have built and installed the **latest MPP runtime and headers**. Otherwise undefined behavior may occur, such as **segmentation fault**. Be careful if you use MPP deb packages from a **vendor/BSP image**, these packages are likely to be out of date.
 
