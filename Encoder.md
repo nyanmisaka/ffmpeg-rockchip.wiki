@@ -21,9 +21,9 @@ Encoder h264_rkmpp [Rockchip MPP (Media Process Platform) H264 encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: gray yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
+    Supported pixel formats: gray yuv420p yuvj420p yuv422p yuvj422p yuv444p yuvj444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 h264_rkmpp_encoder AVOptions:
-  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 4) (default 4)
+  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 5) (default 5)
      VBR             0            E..V.......
      CBR             1            E..V.......
      CQP             2            E..V.......
@@ -68,9 +68,9 @@ Encoder hevc_rkmpp [Rockchip MPP (Media Process Platform) HEVC encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: gray yuv420p yuv422p yuv444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
+    Supported pixel formats: gray yuv420p yuvj420p yuv422p yuvj422p yuv444p yuvj444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 hevc_rkmpp_encoder AVOptions:
-  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 4) (default 4)
+  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 5) (default 5)
      VBR             0            E..V.......
      CBR             1            E..V.......
      CQP             2            E..V.......
@@ -105,7 +105,7 @@ Encoder mjpeg_rkmpp [Rockchip MPP (Media Process Platform) MJPEG encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: yuv420p nv12 yuyv422 uyvy422 rgb444be bgr444be rgb555be bgr555be rgb565be bgr565be rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr x2rgb10be x2bgr10be drm_prime
+    Supported pixel formats: yuv420p yuvj420p nv12 yuyv422 uyvy422 rgb444be bgr444be rgb555be bgr555be rgb565be bgr565be rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr x2rgb10be x2bgr10be drm_prime
 mjpeg_rkmpp_encoder AVOptions:
   -qp_init           <int>        E..V....... Set the initial QP/Q_Factor value (from -1 to 99) (default -1)
   -qp_max            <int>        E..V....... Set the max QP/Q_Factor value (from -1 to 99) (default -1)
