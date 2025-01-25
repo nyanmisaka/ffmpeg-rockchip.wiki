@@ -41,7 +41,7 @@ h264_rkmpp_decoder AVOptions:
 ```
 
 ### Test decoders
-You are free to choose sample videos. If none are available, you can try [Jellyfish Video Bitrate Test Files](https://www.larmoire.info/jellyfish/).
+You are free to choose sample videos. If none are available, you can try [Jellyfin Test Videos](https://repo.jellyfin.org/test-videos/).
 
 The `-c:v h264_rkmpp -i INPUT` can be omitted since in FFmpeg 6.0 and up, `-hwaccel rkmpp` will pick up the required decoder automatically.
 
