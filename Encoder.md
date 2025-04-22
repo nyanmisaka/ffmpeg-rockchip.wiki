@@ -61,7 +61,8 @@ h264_rkmpp_encoder AVOptions:
      cavlc           0            E..V.......
      cabac           1            E..V.......
   -8x8dct            <boolean>    E..V....... Set the high profile 8x8 transform (default true)
-
+  -udu_sei           <boolean>    E..V....... Pass on user data unregistered SEI if available (default false)
+  -prefix_mode       <boolean>    E..V....... Add prefix NAL between SEI info and encoded bitstream data (default false)
 
 ./ffmpeg -hide_banner -h encoder=hevc_rkmpp
 Encoder hevc_rkmpp [Rockchip MPP (Media Process Platform) HEVC encoder]:
@@ -99,6 +100,7 @@ hevc_rkmpp_encoder AVOptions:
      6               180          E..V.......
      6.1             183          E..V.......
      6.2             186          E..V.......
+  -udu_sei           <boolean>    E..V....... Pass on user data unregistered SEI if available (default false)
 
 ./ffmpeg -hide_banner -h encoder=mjpeg_rkmpp
 Encoder mjpeg_rkmpp [Rockchip MPP (Media Process Platform) MJPEG encoder]:
