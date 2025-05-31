@@ -107,11 +107,17 @@ Encoder mjpeg_rkmpp [Rockchip MPP (Media Process Platform) MJPEG encoder]:
     General capabilities: delay hardware
     Threading capabilities: none
     Supported hardware devices: rkmpp rkmpp drm
-    Supported pixel formats: yuv420p yuvj420p nv12 yuyv422 uyvy422 rgb444be bgr444be rgb555be bgr555be rgb565be bgr565be rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr x2rgb10be x2bgr10be drm_prime
+    Supported pixel formats: yuv420p yuvj420p yuv422p yuvj422p yuv444p yuvj444p nv12 nv21 nv16 nv24 yuyv422 uyvy422 yvyu422 rgb444be bgr444be rgb555be bgr555be rgb565be bgr565be rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr x2rgb10be x2bgr10be drm_prime
 mjpeg_rkmpp_encoder AVOptions:
   -qp_init           <int>        E..V....... Set the initial QP/Q_Factor value (from -1 to 99) (default -1)
   -qp_max            <int>        E..V....... Set the max QP/Q_Factor value (from -1 to 99) (default -1)
   -qp_min            <int>        E..V....... Set the min QP/Q_Factor value (from -1 to 99) (default -1)
+  -chroma_fmt        <int>        E..V....... Specify the output chroma format for down subsampling (from -1 to 7) (default 0)
+     auto            -1           E..V.......
+     400             1            E..V.......
+     420             4            E..V.......
+     422             5            E..V.......
+     444             7            E..V.......
 ```
 
 ### Test encoders
