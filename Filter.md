@@ -114,6 +114,9 @@ rgaoverlay AVOptions:
    x                 <string>     ..FV....... Overlay x position (default "0")
    y                 <string>     ..FV....... Overlay y position (default "0")
    alpha             <int>        ..FV....... Overlay global alpha (from 0 to 255) (default 255)
+   alpha_format      <int>        ..FV....... alpha format (from 0 to 1) (default straight)
+     straight        0            ..FV....... The overlay input is unpremultiplied
+     premultiplied   1            ..FV....... The overlay input is premultiplied
    format            <pix_fmt>    ..FV....... Output video pixel format (default none)
    eof_action        <int>        ..FV....... Action to take when encountering EOF from secondary input  (from 0 to 2) (default repeat)
      repeat          0            ..FV....... Repeat the previous frame.
