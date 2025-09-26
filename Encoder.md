@@ -23,7 +23,7 @@ Encoder h264_rkmpp [Rockchip MPP (Media Process Platform) H264 encoder]:
     Supported hardware devices: rkmpp rkmpp drm
     Supported pixel formats: gray yuv420p yuvj420p yuv422p yuvj422p yuv444p yuvj444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 h264_rkmpp_encoder AVOptions:
-  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 5) (default 5)
+  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 6) (default 6)
      VBR             0            E..V.......
      CBR             1            E..V.......
      CQP             2            E..V.......
@@ -33,6 +33,11 @@ h264_rkmpp_encoder AVOptions:
   -qp_min            <int>        E..V....... Set the min QP value for P and B frame (from -1 to 51) (default -1)
   -qp_max_i          <int>        E..V....... Set the max QP value for I frame (from -1 to 51) (default -1)
   -qp_min_i          <int>        E..V....... Set the min QP value for I frame (from -1 to 51) (default -1)
+  -intra_refresh     <boolean>    E..V....... Use Intra Refresh instead of IDR frames (default false)
+  -refresh_mode      <int>        E..V....... Set the Intra Refresh mode (from 0 to 1) (default row)
+     row             0            E..V....... Refresh by MB row
+     col             1            E..V....... Refresh by MB column
+  -refresh_num       <int>        E..V....... Set how many MB rows or columns refresh each time (from 1 to INT_MAX) (default 1)
   -profile           <int>        E..V....... Set the encoding profile restriction (from -1 to 100) (default high)
      baseline        66           E..V.......
      main            77           E..V.......
@@ -71,7 +76,7 @@ Encoder hevc_rkmpp [Rockchip MPP (Media Process Platform) HEVC encoder]:
     Supported hardware devices: rkmpp rkmpp drm
     Supported pixel formats: gray yuv420p yuvj420p yuv422p yuvj422p yuv444p yuvj444p nv12 nv21 nv16 nv24 yuyv422 yvyu422 uyvy422 rgb24 bgr24 rgba rgb0 bgra bgr0 argb 0rgb abgr 0bgr drm_prime
 hevc_rkmpp_encoder AVOptions:
-  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 5) (default 5)
+  -rc_mode           <int>        E..V....... Set the encoding rate control mode (from 0 to 6) (default 6)
      VBR             0            E..V.......
      CBR             1            E..V.......
      CQP             2            E..V.......
@@ -81,6 +86,11 @@ hevc_rkmpp_encoder AVOptions:
   -qp_min            <int>        E..V....... Set the min QP value for P and B frame (from -1 to 51) (default -1)
   -qp_max_i          <int>        E..V....... Set the max QP value for I frame (from -1 to 51) (default -1)
   -qp_min_i          <int>        E..V....... Set the min QP value for I frame (from -1 to 51) (default -1)
+  -intra_refresh     <boolean>    E..V....... Use Intra Refresh instead of IDR frames (default false)
+  -refresh_mode      <int>        E..V....... Set the Intra Refresh mode (from 0 to 1) (default row)
+     row             0            E..V....... Refresh by MB row
+     col             1            E..V....... Refresh by MB column
+  -refresh_num       <int>        E..V....... Set how many MB rows or columns refresh each time (from 1 to INT_MAX) (default 1)
   -profile           <int>        E..V....... Set the encoding profile restriction (from -1 to 1) (default main)
      main            1            E..V.......
   -tier              <int>        E..V....... Set the encoding profile tier restriction (from 0 to 1) (default high)
