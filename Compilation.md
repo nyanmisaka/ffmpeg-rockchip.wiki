@@ -20,7 +20,7 @@ Assumed that all the essential libs and toolchains are installed, such as `git,m
 
 # Build MPP
 mkdir -p ~/dev && cd ~/dev
-git clone -b jellyfin-mpp --depth=1 https://gitee.com/nyanmisaka/mpp.git rkmpp
+git clone -b jellyfin-mpp --depth=1 https://github.com/nyanmisaka/mpp.git rkmpp
 pushd rkmpp
 mkdir rkmpp_build
 pushd rkmpp_build
@@ -36,7 +36,7 @@ make install
 
 # Build RGA
 mkdir -p ~/dev && cd ~/dev
-git clone -b jellyfin-rga --depth=1 https://gitee.com/nyanmisaka/rga.git rkrga
+git clone -b jellyfin-rga --depth=1 https://github.com/nyanmisaka/rga.git rkrga
 meson setup rkrga rkrga_build \
     --prefix=/usr \
     --libdir=lib \
